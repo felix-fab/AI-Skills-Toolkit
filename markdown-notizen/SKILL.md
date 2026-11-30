@@ -1,5 +1,5 @@
 ---
-name: Markdown-Notizen
+name: markdown-notizen
 description: Regeln für Markdown-Notizen in diesem Vault. Verwenden beim Erstellen, bearbeiten oder umformatieren von Notizen - kein H1-Titel mit Dateinamen, keine nummerierten Überschriften, keine Icons, interne Links als Wikilinks, Callouts für Hinweise, Commands in shell-session Blöcken.
 metadata:
   opencode/autoinvoke: true
@@ -8,6 +8,12 @@ metadata:
 # Markdown-Notizen
 
 Regeln für alle Markdown-Notizen in diesem Vault.
+
+## Sprache
+
+- **Jede Notiz muss auf Englisch geschrieben sein.**
+- Nur **Eigennamen** (z. B. Personennamen, Ortsnamen, Produkt- oder Modulnamen) dürfen auf Deutsch bleiben.
+- Enthält eine Notiz mehrere Abschnitte, bei denen nicht eindeutig ist, ob sie Deutsch oder Englisch sein sollen, den Nutzer fragen, ob der Abschnitt auf Deutsch oder Englisch verfasst werden soll.
 
 ## Überschriften
 
@@ -61,12 +67,22 @@ sudo nmap -sS 10.10.0.1
 
 - Inline-Befehle, Flags und Pfade in Backticks: `-sS`, `--script=banner`, `/etc/nut/nut.conf`.
 
+## Inhaltsverzeichnis & Tool-Referenzen
+
+- **Bei jeder Änderung** einer Notiz die Inhaltsverzeichnisse (Table of Contents) auf die Änderungen überprüfen.
+- **Tool-Referenzen automatisch nachtragen:** Prüfen, ob in den Texten Tools verwendet werden, auf die man referenzieren kann und die eine eigene Notiz besitzen (z. B. `nmap`, `proxychains`). Wenn ja, diese Tools automatisch verlinken (als Wikilink `[[Notiz]]` oder `[[Notiz|Anzeigetext]]`) und in einem passenden Inhaltsverzeichnis/Übersichtsabschnitt nachtragen.
+- Dabei die bestehende Struktur des Vaults berücksichtigen (welche Notizen zu Tools existieren, wo Inhaltsverzeichnisse geführt werden).
+- **Bei Unsicherheiten fragen:** Wenn nicht eindeutig ist, ob ein Tool referenziert werden soll oder wo es nachgetragen werden muss, den Nutzer fragen, statt eigenmächtig zu entscheiden.
+
 ## Kurzprüfung vor dem Speichern
 
 - Beginnt die Notiz ohne H1-Dateinamentitel?
+- Ist die gesamte Notiz auf Englisch geschrieben (außer Eigennamen)?
 - Sind alle Überschriften unnumeriert?
 - Keine Icons oder Emojis?
 - Alle internen Links in `[[...]]`?
 - Kein Abschnitt „Verwandte Notizen" am Ende?
 - Alle Hinweise als `[!typ]`-Callout?
 - Alle Commands in `shell-session`?
+- Wurden Inhaltsverzeichnisse auf die Änderungen überprüft und aktualisiert?
+- Werden Tools mit eigener Notiz referenziert und im Inhaltsverzeichnis nachgetragen (bei Unsicherheit gefragt)?
