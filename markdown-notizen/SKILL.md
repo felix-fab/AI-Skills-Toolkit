@@ -81,7 +81,7 @@ sudo nmap -sS 10.10.0.1
 - Sind alle Überschriften unnumeriert?
 - Keine Icons oder Emojis?
 - Alle internen Links in `[[...]]`?
-- Kein Abschnitt „Verwandte Notizen" am Ende?
+- Kein Abschnitt „Related" am Ende?
 - Alle Hinweise als `[!typ]`-Callout?
 - Alle Commands in `shell-session`?
 - Wurden Inhaltsverzeichnisse auf die Änderungen überprüft und aktualisiert?
