@@ -1,88 +1,93 @@
 ---
 name: markdown-notizen
-description: Regeln für Markdown-Notizen in diesem Vault. Verwenden beim Erstellen, bearbeiten oder umformatieren von Notizen - kein H1-Titel mit Dateinamen, keine nummerierten Überschriften, keine Icons, interne Links als Wikilinks, Callouts für Hinweise, Commands in shell-session Blöcken.
-metadata:
-  opencode/autoinvoke: true
+description: Formatierungs- und Stilregeln für Markdown-Notizen im Obsidian-Vault. Immer verwenden, wenn eine Notiz erstellt, bearbeitet, erweitert, übersetzt oder umformatiert wird. Deckt ab - Sprache (Englisch), Überschriften (kein H1-Dateititel, keine Nummerierung), keine Trennstriche, keine Emojis, Wikilinks, Callouts, shell-session-Codeblöcke, Inhaltsverzeichnisse mit Anzeigenamen und Tool-Verlinkung.
 ---
 
 # Markdown-Notizen
 
-Regeln für alle Markdown-Notizen in diesem Vault.
+Gilt für jede Markdown-Notiz im Vault. Wende die Regeln bei jeder Änderung an, auch bei kleinen Edits an bestehenden Notizen. Bestehende Verstöße in den Abschnitten, die du ohnehin änderst, korrigierst du mit.
 
-## Sprache
+## Regeln
 
-- **Jede Notiz muss auf Englisch geschrieben sein.**
-- Nur **Eigennamen** (z. B. Personennamen, Ortsnamen, Produkt- oder Modulnamen) dürfen auf Deutsch bleiben.
-- Enthält eine Notiz mehrere Abschnitte, bei denen nicht eindeutig ist, ob sie Deutsch oder Englisch sein sollen, den Nutzer fragen, ob der Abschnitt auf Deutsch oder Englisch verfasst werden soll.
+### Sprache
 
-## Überschriften
+- Schreibe die gesamte Notiz auf **Englisch**.
+- Nur Eigennamen (Personen, Orte, Produkte, Modulnamen) bleiben in ihrer Originalsprache.
+- Ist unklar, ob ein Abschnitt Deutsch oder Englisch sein soll, frage den Nutzer, statt zu raten.
 
-- **Kein H1-Titel mit dem Dateinamen.** Die Notiz beginnt direkt mit dem Inhalt oder mit `##`.
-- Keine Überschrift, die nur den Dateinamen wiederholt (`Server Setup.md` beginnt **nicht** mit `# Server Setup`).
-- **Keine Nummerierung** von Überschriften: kein `## 1. Setup`, kein `### 2.3 Konfiguration`.
-- Überschriften beschreiben den Inhalt, nicht ihre Position.
+### Überschriften
 
-## Icons
+- Beginne die Notiz direkt mit Inhalt oder `##`. Kein H1, das den Dateinamen wiederholt (`Server Setup.md` beginnt nicht mit `# Server Setup`).
+- Nummeriere nicht: kein `## 1. Setup`, kein `### 2.3 Konfiguration`. Überschriften beschreiben Inhalt, nicht Position.
+- Setze nach einer Überschrift keine Leerzeile. Text oder Callout folgt direkt.
 
-- **Keine Icons oder Emojis** in Überschriften, Listen, Tabellen oder Tabellenüberschriften.
-- Kein `## 🛠️ Tools`, keine `✅` / `⚠️` / `➡️` in Aufzählungen.
+### Trennstriche
 
-## Interne Links
+- Baue keine horizontalen Linien (`---`, `***`, `___`) ein. Abschnitte trennen nur Überschriften.
+- Ausnahme: Das Frontmatter am Dateianfang behält seine `---`.
 
-- Immer Wikilinks: `[[Notiz]]`, `[[Notiz|Anzeigetext]]`, `[[Notiz#Überschrift]]`.
-- Link auf eine Überschrift derselben Notiz: `[[#Überschrift]]`.
-- Keine Markdown-Links auf interne Dateien (`[Text](Notiz.md)`) – die sind externen URLs vorbehalten.
-- **Kein Abschnitt „Verwandte Notizen"** (oder ähnlich benannte Abschnitte wie „Siehe auch") am Ende der Notiz. Interne Links zu verwandten Notizen werden stattdessen direkt im Fließtext gesetzt.
+### Icons
 
-## Callouts
+- Keine Emojis oder Icons in Überschriften, Listen, Tabellen und Tabellenköpfen (kein `## 🛠️ Tools`, kein `✅`, `⚠️`, `➡️`).
 
-Hinweise werden als Obsidian-Callouts geschrieben, nie als einfaches Zitat `>`.
+### Interne Links
 
-Verfügbare Typen:
+- Verwende ausschließlich Wikilinks: `[[Notiz]]`, `[[Notiz|Anzeigetext]]`, `[[Notiz#Überschrift|Anzeigetext]]`, innerhalb derselben Notiz `[[#Überschrift]]`.
+- Keine Markdown-Links auf interne Dateien (`[Text](Notiz.md)`). Diese Syntax ist externen URLs vorbehalten.
+- Lege keinen Abschnitt „Related", „Verwandte Notizen" oder „Siehe auch" am Notizende an. Verlinke verwandte Notizen stattdessen direkt im Fließtext.
 
-- `[!warning]` – Risiko, Fehlerquelle, Warnung
-- `[!tip]` – Tipp oder Best Practice
-- `[!info]` – Zusatzinformation
-- `[!note]` – neutrale Anmerkung
-- `[!example]` – Beispiel
-- `[!danger]` – Gefahr, destruktive Aktion
-- `[!quote]` – Zitat
+### Callouts
+
+Schreibe Hinweise als Obsidian-Callout, nie als einfaches Zitat (`>`).
+
+| Typ | Verwendung |
+| --- | --- |
+| `[!warning]` | Risiko, Fehlerquelle |
+| `[!danger]` | destruktive Aktion |
+| `[!tip]` | Tipp, Best Practice |
+| `[!info]` | Zusatzinformation |
+| `[!note]` | neutrale Anmerkung |
+| `[!example]` | Beispiel |
+| `[!quote]` | Zitat |
 
 ```markdown
 > [!warning]
-> Mit Proxychains `-sT` verwenden, weil nur der TCP-Connect-Scan funktioniert.
+> Use `-sT` with proxychains, because only the TCP connect scan works.
 ```
 
-## Commands
+### Commands
 
-- Jeder Befehl in einem Fenced Block mit der Sprache `shell-session`.
-- Kein `bash`, kein `sh`, kein `powershell` für Shell-Befehle.
-- Ein Befehl pro Block, mehrzeilige Befehlsfolgen in einem Block.
-
-Beispiel (Fence mit `shell-session` öffnen, Befehl, Fence schließen):
+- Setze jeden Shell-Befehl in einen Fenced Block mit der Sprache `shell-session`. Nie `bash`, `sh` oder `powershell`.
+- Ein Befehl pro Block. Eine zusammengehörige mehrzeilige Befehlsfolge gehört in einen gemeinsamen Block.
+- Inline-Befehle, Flags und Pfade stehen in Backticks: `-sS`, `--script=banner`, `/etc/nut/nut.conf`.
 
 ```shell-session
 sudo nmap -sS 10.10.0.1
 ```
 
-- Inline-Befehle, Flags und Pfade in Backticks: `-sS`, `--script=banner`, `/etc/nut/nut.conf`.
+### Inhaltsverzeichnisse
 
-## Inhaltsverzeichnis & Tool-Referenzen
+- Gib jedem Link auf eine Überschrift einen **Anzeigenamen nach der Pipe**: `[[Lateral Movement Windows#Windows Authentication|Windows Authentication]]`. Obsidians automatische Anzeige „Notiz > Überschrift" wird nicht verwendet.
+- Der Anzeigename ist der Überschriftentitel. Tippfehler darfst du dort korrigieren, der Anker bleibt unverändert.
+- Verlinke jede Überschrift pro Inhaltsverzeichnis nur **einmal**.
+- Pro Link nur **ein** `#`: nie `[[Notiz#A#B]]`.
+- Links ohne Überschrift (`[[Port Scanning]]`) brauchen keinen Alias.
 
-- **Bei jeder Änderung** einer Notiz die Inhaltsverzeichnisse (Table of Contents) auf die Änderungen überprüfen.
-- **Tool-Referenzen automatisch nachtragen:** Prüfen, ob in den Texten Tools verwendet werden, auf die man referenzieren kann und die eine eigene Notiz besitzen (z. B. `nmap`, `proxychains`). Wenn ja, diese Tools automatisch verlinken (als Wikilink `[[Notiz]]` oder `[[Notiz|Anzeigetext]]`) und in einem passenden Inhaltsverzeichnis/Übersichtsabschnitt nachtragen.
-- Dabei die bestehende Struktur des Vaults berücksichtigen (welche Notizen zu Tools existieren, wo Inhaltsverzeichnisse geführt werden).
-- **Bei Unsicherheiten fragen:** Wenn nicht eindeutig ist, ob ein Tool referenziert werden soll oder wo es nachgetragen werden muss, den Nutzer fragen, statt eigenmächtig zu entscheiden.
+## Vorgehen bei jeder Änderung
 
-## Kurzprüfung vor dem Speichern
+1. Wende die Regeln oben auf neuen und geänderten Text an.
+2. Prüfe alle Inhaltsverzeichnisse der Notiz: Passen Einträge, Anker und Anzeigenamen noch zu den Überschriften?
+3. Suche im Text nach Tools mit eigener Notiz (z. B. `nmap`, `proxychains`). Verlinke sie als Wikilink und trage sie in ein passendes Inhaltsverzeichnis oder einen Übersichtsabschnitt nach. Orientiere dich an der bestehenden Struktur des Vaults.
+4. Frage den Nutzer, wenn unklar ist, ob oder wo ein Tool referenziert werden soll. Entscheide das nicht eigenmächtig.
+5. Gehe vor dem Speichern die Kurzprüfung durch.
 
-- Beginnt die Notiz ohne H1-Dateinamentitel?
-- Ist die gesamte Notiz auf Englisch geschrieben (außer Eigennamen)?
-- Sind alle Überschriften unnumeriert?
-- Keine Icons oder Emojis?
-- Alle internen Links in `[[...]]`?
-- Kein Abschnitt „Related" am Ende?
+## Kurzprüfung
+
+- Kein H1-Dateititel, keine nummerierten Überschriften, keine Leerzeile nach Überschriften?
+- Ganze Notiz auf Englisch (außer Eigennamen)?
+- Keine Trennstriche im Text, keine Emojis?
+- Alle internen Links als Wikilinks, kein Abschnitt „Related" am Ende?
 - Alle Hinweise als `[!typ]`-Callout?
-- Alle Commands in `shell-session`?
-- Wurden Inhaltsverzeichnisse auf die Änderungen überprüft und aktualisiert?
-- Werden Tools mit eigener Notiz referenziert und im Inhaltsverzeichnis nachgetragen (bei Unsicherheit gefragt)?
+- Alle Befehle in `shell-session`-Blöcken?
+- Inhaltsverzeichnisse aktualisiert, Überschriftenlinks mit Anzeigenamen, jede Überschrift nur einmal verlinkt?
+- Tools mit eigener Notiz verlinkt und nachgetragen (bei Unsicherheit gefragt)?
