@@ -1,6 +1,6 @@
 ---
 name: markdown-notizen
-description: Formatierungs- und Stilregeln für Markdown-Notizen im Obsidian-Vault. Immer verwenden, wenn eine Notiz erstellt, bearbeitet, erweitert, übersetzt oder umformatiert wird. Deckt ab - Sprache (Englisch), Überschriften (kein H1-Dateititel, keine Nummerierung), keine Trennstriche, keine Emojis, Wikilinks, Callouts, shell-session-Codeblöcke, Inhaltsverzeichnisse mit Anzeigenamen und Tool-Verlinkung.
+description: Formatierungs- und Stilregeln für Markdown-Notizen im Obsidian-Vault. Immer verwenden, wenn eine Notiz erstellt, bearbeitet, erweitert, übersetzt oder umformatiert wird. Deckt ab - Sprache (Englisch), Überschriften (Kapitel beginnen mit einem einzelnen #, Dokumentname nie als Überschrift wiederholen, keine Nummerierung), keine Trennstriche, keine Emojis, Wikilinks, Callouts, shell-session-Codeblöcke, Inhaltsverzeichnisse mit Anzeigenamen und Tool-Verlinkung.
 ---
 
 # Markdown-Notizen
@@ -17,7 +17,8 @@ Gilt für jede Markdown-Notiz im Vault. Wende die Regeln bei jeder Änderung an,
 
 ### Überschriften
 
-- Beginne die Notiz direkt mit Inhalt oder `##`. Kein H1, das den Dateinamen wiederholt (`Server Setup.md` beginnt nicht mit `# Server Setup`).
+- Beginne die ersten Kapitel immer mit einem einzelnen `#` (Ebene 1). Unterkapitel folgen mit `##`, `###` usw. und überspringen keine Ebene.
+- Wiederhole den Dokumentnamen nie als Überschrift: Der Titel des ersten `#`-Kapitels darf nicht dem Dateinamen entsprechen (`Server Setup.md` beginnt nicht mit `# Server Setup`). Beginne stattdessen mit einem inhaltlichen Kapitel, z. B. `# Installation`.
 - Nummeriere nicht: kein `## 1. Setup`, kein `### 2.3 Konfiguration`. Überschriften beschreiben Inhalt, nicht Position.
 - Setze nach einer Überschrift keine Leerzeile. Text oder Callout folgt direkt.
 
@@ -83,7 +84,8 @@ sudo nmap -sS 10.10.0.1
 
 ## Kurzprüfung
 
-- Kein H1-Dateititel, keine nummerierten Überschriften, keine Leerzeile nach Überschriften?
+- Beginnen die ersten Kapitel mit einem einzelnen `#`, und ist der Dokumentname nicht als Überschrift wiederholt?
+- Keine nummerierten Überschriften, keine Leerzeile nach Überschriften?
 - Ganze Notiz auf Englisch (außer Eigennamen)?
 - Keine Trennstriche im Text, keine Emojis?
 - Alle internen Links als Wikilinks, kein Abschnitt „Related" am Ende?
